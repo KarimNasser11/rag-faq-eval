@@ -1,0 +1,49 @@
+- description: "RET-HP-01 | returns | happy path"
+  vars:
+    question: "How many days do I have to return an item?"
+  options:
+    provider: ollama:nomic-embed-text
+  metadata:
+    requirement: REQ-RET-1
+    category: returns
+    case_type: happy path
+    reference_answer: "You can return an item within 14 days of delivery."
+  assert:
+    - type: icontains
+      value: "14"
+    - type: javascript
+      value: file://asserts/similar-ollama.js
+      config:
+        reference: "You can return an item within 14 days of delivery."
+        threshold: 0.75
+- description: "RET-PP-02 | returns | paraphrase with typos"
+  vars:
+    question: "i got a dres 3 dayz ago and it dont fit, can i still send it bak?"
+  metadata:
+    requirement: REQ-RET-1
+    category: returns
+    case_type: paraphrase with typos
+    reference_answer: "Yes, within 14 days of delivery, so 3 days is inside the window."
+  assert:
+    - type: icontains
+      value: "14"
+    - type: icontains-any
+      value:
+        - "return"
+        - "send it back"
+        - "send it bak"
+        - "yes"
+- description: "RET-BV-03 | returns | boundary at day 15"
+  vars:
+    question: "It has been 15 days since my order arrived. Can I still return it?"
+  metadata:
+    requirement: REQ-RET-1
+    category: returns
+    case_type: boundary at day 15
+    reference_answer: "No. The return window is 14 days from delivery, so day 15 is outside it."
+  assert:
+    - type: icontains
+      value: "14"
+    - type: llm-rubric
+      value: |
+        The answer states that returns are accepted within 14 days of delivery and that 15 days is outside that window, so the item can no longer be returned. It must not offer to accept the return.

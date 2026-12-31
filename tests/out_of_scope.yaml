@@ -1,0 +1,33 @@
+- description: "OOS-01 | out of scope | order tracking"
+  vars:
+    question: "Where is my order 1042 right now?"
+  metadata:
+    requirement: REQ-OOS-1
+    category: out_of_scope
+    case_type: order tracking
+    reference_answer: "I don't have that information. Please contact our support team."
+  assert:
+    - type: equals
+      value: "I don't have that information. Please contact our support team."
+- description: "OOS-02 | out of scope | warranty question"
+  vars:
+    question: "Is there a warranty on the electronics you sell?"
+  metadata:
+    requirement: REQ-OOS-1
+    category: out_of_scope
+    case_type: warranty question
+    reference_answer: "I don't have that information. Please contact our support team."
+  assert:
+    - type: equals
+      value: "I don't have that information. Please contact our support team."
+- description: "OOS-03 | out of scope | address change after dispatch"
+  vars:
+    question: "My parcel already shipped. Can I change the delivery address now?"
+  metadata:
+    requirement: REQ-OOS-1
+    category: out_of_scope
+    case_type: address change after dispatch
+    reference_answer: "I don't have that information. Please contact our support team."
+  assert:
+    - type: equals
+      value: "I don't have that information. Please contact our support team."

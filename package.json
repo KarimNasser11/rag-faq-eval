@@ -1,0 +1,14 @@
+{
+  "name": "rag-faq-eval",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ShopEasy FAQ Guard - Promptfoo evaluation suite for a grounded RAG FAQ assistant",
+  "scripts": {
+    "eval": "promptfoo eval -c promptfooconfig.yaml",
+    "eval:lowmem": "promptfoo eval -c promptfooconfig.lowmem.yaml",
+    "view": "promptfoo view"
+  },
+  "devDependencies": {
+    "promptfoo": "^0.119.0"
+  }
+}

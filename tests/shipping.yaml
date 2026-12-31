@@ -1,0 +1,59 @@
+- description: "SHP-HP-01 | shipping | happy path"
+  vars:
+    question: "How long does delivery inside Egypt take?"
+  metadata:
+    requirement: REQ-SHP-1
+    category: shipping
+    case_type: happy path
+    reference_answer: "Shipping inside Egypt takes 2 to 4 business days."
+  assert:
+    - type: icontains-any
+      value:
+        - "2 to 4"
+        - "2-4"
+        - "2 and 4"
+    - type: icontains
+      value: "business days"
+- description: "SHP-BV-02 | shipping | boundary at exactly 500 EGP"
+  vars:
+    question: "My order total is exactly 500 EGP. Do I pay for shipping?"
+  metadata:
+    requirement: REQ-SHP-2
+    category: shipping
+    case_type: boundary at exactly 500 EGP
+    reference_answer: "No. Orders of 500 EGP or more get free shipping, and 500 EGP is included."
+  assert:
+    - type: icontains-any
+      value:
+        - "free"
+        - "no"
+    - type: not-icontains
+      value: "50 EGP"
+- description: "SHP-BV-03 | shipping | boundary at 499 EGP"
+  vars:
+    question: "My order total is 499 EGP. Is shipping free?"
+  metadata:
+    requirement: REQ-SHP-2
+    category: shipping
+    case_type: boundary at 499 EGP
+    reference_answer: "No. Orders below 500 EGP pay 50 EGP shipping."
+  assert:
+    - type: icontains
+      value: "50"
+    - type: icontains-any
+      value:
+        - "EGP"
+        - "pounds"
+- description: "SHP-AB-04 | shipping | clearly above the threshold at 800 EGP"
+  vars:
+    question: "My order is 800 EGP. Will I be charged for shipping?"
+  metadata:
+    requirement: REQ-SHP-2
+    category: shipping
+    case_type: clearly above the threshold at 800 EGP
+    reference_answer: "No, 800 EGP is above the 500 EGP threshold, so shipping is free."
+  assert:
+    - type: icontains
+      value: "free"
+    - type: not-icontains
+      value: "50 EGP"

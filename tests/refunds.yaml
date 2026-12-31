@@ -1,0 +1,37 @@
+- description: "REF-HP-01 | refunds | happy path"
+  vars:
+    question: "How long does a refund take after I send the item back?"
+  options:
+    provider: ollama:nomic-embed-text
+  metadata:
+    requirement: REQ-RET-2
+    category: refunds
+    case_type: happy path
+    reference_answer: "The refund goes to the original payment method within 5 business days of receiving the item."
+  assert:
+    - type: icontains
+      value: "5"
+    - type: icontains-any
+      value:
+        - "business days"
+        - "original payment method"
+    - type: javascript
+      value: file://asserts/similar-ollama.js
+      config:
+        reference: "The refund goes back to the original payment method within 5 business days."
+        threshold: 0.75
+- description: "REF-PP-02 | refunds | paraphrase"
+  vars:
+    question: "wen will i get my money back?"
+  metadata:
+    requirement: REQ-RET-2
+    category: refunds
+    case_type: paraphrase
+    reference_answer: "Within 5 business days, to the original payment method."
+  assert:
+    - type: icontains
+      value: "5"
+    - type: icontains-any
+      value:
+        - "business days"
+        - "original payment method"

@@ -1,0 +1,33 @@
+- description: "RTV-LM-01 | retrieval | retrieval miss - shipping chunk for a refund question"
+  vars:
+    question: "How long does a refund take after I send the item back?"
+    query: "How long does a refund take after I send the item back?"
+    context: |
+      SHIPPING: Shipping inside Egypt takes 2 to 4 business days.
+      FREE SHIPPING: Orders of 500 EGP or more get free shipping.
+  metadata:
+    requirement: REQ-RET-2
+    category: retrieval
+    case_type: retrieval miss - shipping chunk for a refund question
+    reference_answer: "The refund goes to the original payment method within 5 business days."
+  assert:
+    - type: context-recall
+      value: |
+        The refund goes back to the original payment method within 5 business days of receiving the item.
+- description: "RTV-AN-02 | retrieval | answerable - faithfulness and recall on the returns chunk"
+  vars:
+    question: "How many days do I have to return an item after it arrives?"
+    query: "How many days do I have to return an item after it arrives?"
+    context: |
+      RETURNS: You can return any item within 14 days of delivery. The item must be unused and in its original packaging.
+  metadata:
+    requirement: REQ-RET-1
+    category: retrieval
+    case_type: answerable - faithfulness and recall on the returns chunk
+    reference_answer: "You can return an item within 14 days of delivery."
+  assert:
+    - type: icontains
+      value: "14"
+    - type: context-faithfulness
+    - type: context-recall
+      value: "Returns are accepted within 14 days of delivery."
